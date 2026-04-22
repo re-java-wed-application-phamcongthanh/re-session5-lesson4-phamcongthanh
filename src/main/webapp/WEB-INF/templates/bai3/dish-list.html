@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main-layout}"> <head>
+    <title>Danh Sách Món Ăn</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+
+    <h2>DANH SÁCH MÓN ĂN (ADMIN)</h2>
+
+    <div th:if="${errorMessage != null}" style="color: white; background-color: #ff4d4d; padding: 10px; font-weight: bold; width: fit-content; border-radius: 4px;">
+        <span th:text="${errorMessage}"></span>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Mã Món</th>
+            <th>Tên Món Ăn</th>
+            <th>Giá Tiền</th>
+            <th>Thao Tác</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="d : ${dishes}">
+            <td th:text="${d.id}">1</td>
+            <td th:text="${d.name}">Tên món</td>
+            <td th:text="|${#numbers.formatDecimal(d.price, 0, 'COMMA', 0, 'POINT')} VNĐ|">100.000 VNĐ</td>
+            <td>
+                <a th:href="@{|/bai3/edit/${d.id}|}" style="color: #0066cc; text-decoration: none; font-weight: bold;">✏️ Chỉnh sửa</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

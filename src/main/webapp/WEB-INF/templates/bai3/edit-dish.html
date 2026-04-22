@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main-layout}"> <head>
+    <title>Chỉnh Sửa Món Ăn</title>
+    <style>
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; }
+        input[type="text"], input[type="number"] { width: 100%; padding: 8px; box-sizing: border-box; }
+        .readonly-input { background-color: #e9ecef; color: #495057; cursor: not-allowed; }
+        .btn-save { padding: 10px 15px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer;}
+        .btn-back { margin-left: 10px; color: #007bff; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<div layout:fragment="content">
+
+    <h2>CHỈNH SỬA THÔNG TIN</h2>
+    <hr style="margin-bottom: 20px;">
+
+    <form action="#" th:object="${dish}" method="post" style="width: 50%;">
+
+        <div class="form-group">
+            <label>Mã món ăn (ID):</label>
+            <input type="text" th:field="*{id}" class="readonly-input" readonly />
+        </div>
+
+        <div class="form-group">
+            <label>Tên món ăn:</label>
+            <input type="text" th:field="*{name}" required />
+        </div>
+
+        <div class="form-group">
+            <label>Giá bán (VNĐ):</label>
+            <input type="number" th:field="*{price}" required />
+        </div>
+
+        <div class="form-group">
+            <label>
+                <input type="checkbox" th:field="*{available}" />
+                Trạng thái Còn hàng
+            </label>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <button type="submit" class="btn-save">Lưu thay đổi</button>
+            <a th:href="@{/bai3/dishes}" class="btn-back">Quay lại</a>
+        </div>
+    </form>
+
+</div>
+
+</body>
+</html>

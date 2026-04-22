@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <title layout:title-pattern="$CONTENT_TITLE - $LAYOUT_TITLE">Grand Restaurant</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f4; }
+        .header { background: #1a1a1a; color: gold; padding: 20px; text-align: center; }
+        .container { max-width: 900px; margin: 20px auto; background: white; padding: 20px; min-height: 400px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .footer { background: #1a1a1a; color: white; text-align: center; padding: 10px; position: fixed; bottom: 0; width: 100%; }
+
+        /* Chuyển các CSS dùng chung từ các trang cũ sang đây */
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background-color: #f4f4f4; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>🌟 HỆ THỐNG QUẢN TRỊ NHÀ HÀNG 🌟</h1>
+</div>
+
+<div class="container">
+    <main layout:fragment="content">
+    </main>
+</div>
+
+<div class="footer">
+    <p>&copy; 2026 Grand Restaurant. Đang đăng nhập dưới quyền Admin.</p>
+</div>
+
+</body>
+</html>
